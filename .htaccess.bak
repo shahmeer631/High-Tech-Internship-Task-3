@@ -1,0 +1,35 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Set the base directory
+RewriteBase /
+
+# Handle API endpoints
+# Posts - GET all posts
+RewriteRule ^posts/?$ api/posts/read.php [NC,L]
+
+# Posts - GET single post
+RewriteRule ^posts/([0-9]+)/?$ api/posts/read_one.php?id=$1 [NC,L]
+
+# Posts - POST (create)
+RewriteRule ^posts$ api/posts/create.php [NC,L]
+
+# Posts - PUT (update)
+RewriteRule ^posts/([0-9]+)/?$ api/posts/update.php?id=$1 [NC,L]
+
+# Posts - DELETE
+RewriteRule ^posts/([0-9]+)/?$ api/posts/delete.php?id=$1 [NC,L]
+
+# Handle HTTP methods
+# For PUT and DELETE requests
+RewriteCond %{REQUEST_METHOD} ^(PUT|DELETE)$
+RewriteRule ^posts/([0-9]+)/?$ api/posts/%{REQUEST_METHOD}.php [NC,L]
+
+# Set default character set
+AddDefaultCharset UTF-8
+
+# Disable directory browsing
+Options -Indexes
+
+# Handle errors
+ErrorDocument 404 /index.php
